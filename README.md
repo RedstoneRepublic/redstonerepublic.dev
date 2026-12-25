@@ -4,7 +4,7 @@ Landing oficial de **RedstoneRepublic**, estudio de desarrollo de software por p
 
 **Código que enciende ideas.**
 
-- Sitio: [redstonerepublic.dev](https://redstonerepublic.dev)
+- Sitio: [www.redstonerepublic.dev](https://www.redstonerepublic.dev)
 - Organización: [github.com/RedstoneRepublic](https://github.com/RedstoneRepublic)
 
 Sitio estático en HTML, CSS y JavaScript, sin frameworks, sin build y sin dependencias. La raíz de este repositorio es la raíz del sitio.
@@ -32,19 +32,34 @@ python3 -m http.server 8000
 # http://localhost:8000
 ```
 
-## Publicar
+## Publicación
 
-Cualquier hosting estático sirve; no hay paso de build.
+El sitio se publica con **GitHub Pages** desde la rama `main` (raíz `/`) y usa el dominio personalizado `www.redstonerepublic.dev` (archivo `CNAME`). No hay paso de build.
 
-- **Vercel / Netlify / Cloudflare Pages:** importar el repositorio, framework «Other», sin comando de build, directorio de salida `/`.
-- **GitHub Pages:** *Settings → Pages → Deploy from a branch* (`main`, `/`). El archivo `CNAME` ya contiene `redstonerepublic.dev`; añade en tu proveedor DNS los registros que indique GitHub y activa *Enforce HTTPS*.
-- **Hostinger u otro hosting con cPanel:** subir el contenido del repositorio a `public_html/`.
+### DNS (Hostinger u otro proveedor)
 
-### Antes de publicar
+| Tipo | Nombre | Valor |
+|---|---|---|
+| `CNAME` | `www` | `redstonerepublic.github.io` |
+| `A` | `@` | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
+| `AAAA` (opcional) | `@` | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` |
 
-- [ ] **Correo:** el CTA usa `hola@redstonerepublic.dev`. Crea el buzón/alias (o cambia el correo en `index.html`; aparece 6 veces) antes de publicar.
-- [ ] **Dominio:** apunta `redstonerepublic.dev` al hosting elegido y activa HTTPS.
-- [ ] **GitHub de la organización:** sube un avatar, completa la biografía y la URL.
+Con el dominio personalizado en `www`, los registros `A`/`AAAA` del apex hacen que GitHub redirija `redstonerepublic.dev` → `www.redstonerepublic.dev`. Elimina cualquier registro `A` previo del apex (por ejemplo, la IP de parking) y no uses comodines `*`.
+
+### GitHub Pages
+
+- *Settings → Pages*: Source `Deploy from a branch`, rama `main`, carpeta `/`.
+- Custom domain: `www.redstonerepublic.dev`.
+- *Enforce HTTPS*: activado.
+- Verificación de dominio (recomendada): *Organization Settings → Pages → Add a domain* y añade el TXT `_github-pages-challenge-RedstoneRepublic` que indique GitHub.
+
+También puede desplegarse en Vercel, Netlify, Cloudflare Pages o cualquier hosting estático (sin comando de build, salida `/`).
+
+## Pendientes
+
+- [ ] **Correo:** el CTA usa `hola@redstonerepublic.dev`. Crea el buzón/alias (con sus registros MX/SPF) o cambia el correo en `index.html` (aparece 6 veces).
+- [ ] **DNS del apex:** sustituir el registro `A @` de parking por los cuatro de GitHub Pages (tabla anterior) para que `redstonerepublic.dev` redirija a `www`.
+- [ ] **GitHub de la organización:** avatar, biografía y URL.
 
 ## Detalles técnicos
 
